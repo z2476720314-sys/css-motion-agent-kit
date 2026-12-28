@@ -1,6 +1,6 @@
 # CSS Motion Agent Kit
 
-[中文](README.md) · **English** · [Download v3.0.0 ZIP](https://github.com/z2476720314-sys/css-motion-agent-kit/archive/refs/tags/v3.0.0.zip)
+[中文](README.md) · **English** · v3.0.0 · [Download ZIP](https://github.com/z2476720314-sys/css-motion-agent-kit/archive/refs/heads/main.zip)
 
 Motion guidelines for coding agents and frontend developers. Use a shared set of CSS custom properties and review criteria to decide when a transition helps, how long it should take, and when a control should respond immediately.
 
@@ -13,7 +13,7 @@ A tab indicator, for example, can glide into place in 260ms after a pointer clic
 Download and extract the ZIP above or run this command from the parent directory of your project.
 
 ```sh
-git clone --depth 1 --branch v3.0.0 https://github.com/z2476720314-sys/css-motion-agent-kit.git
+git clone --depth 1 https://github.com/z2476720314-sys/css-motion-agent-kit.git
 ```
 
 ### Work with a coding agent
@@ -75,7 +75,3 @@ The stylesheet sets `color-scheme: light dark` on `:root`. If your project alrea
 - **System reduced motion** uses `prefers-reduced-motion: reduce`. Remove travel, zoom, and shake in component styles. Keep necessary fades at or below 150ms.
 - **Instant mode** uses `data-motion="off"` on `<html>`. The tokens set durations and stagger intervals to zero. Explicitly disable independent loops, scroll effects, and scripted transitions in the affected components.
 - **Test the complete interaction** with keyboard, touch, high contrast, and motion disabled. Saving, closing, and cleanup must work without animation events. Check frame time and paint on your target devices.
-
-## Feedback and contributions
-
-Open an [issue](https://github.com/z2476720314-sys/css-motion-agent-kit/issues) with a minimal reproduction, browser version, input method, motion preference, and expected result. For recipe changes, document the trigger, fallback, and test coverage. Update the corresponding audit guidance when it changes.

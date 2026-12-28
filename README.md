@@ -1,6 +1,6 @@
 # CSS Motion Agent Kit
 
-**中文** · [English](README.en.md) · [下载 v3.0.0 ZIP](https://github.com/z2476720314-sys/css-motion-agent-kit/archive/refs/tags/v3.0.0.zip)
+**中文** · [English](README.en.md) · v3.0.0 · [下载 ZIP](https://github.com/z2476720314-sys/css-motion-agent-kit/archive/refs/heads/main.zip)
 
 一套供编程 Agent 和前端开发者共用的界面动效规范。用同一组 CSS 变量和验收标准，决定哪些交互应该动、动多久，以及什么时候应当立即响应。
 
@@ -13,7 +13,7 @@
 下载上方 ZIP 并解压，或在项目的上级目录运行以下命令。
 
 ```sh
-git clone --depth 1 --branch v3.0.0 https://github.com/z2476720314-sys/css-motion-agent-kit.git
+git clone --depth 1 https://github.com/z2476720314-sys/css-motion-agent-kit.git
 ```
 
 ### 交给 Agent 使用
@@ -75,7 +75,3 @@ git clone --depth 1 --branch v3.0.0 https://github.com/z2476720314-sys/css-motio
 - **系统减动效**通过 `prefers-reduced-motion: reduce` 处理。组件要移除位移、缩放和晃动，必要的淡入淡出控制在 150ms 内。
 - **用户关闭动效**时在 `<html>` 上设置 `data-motion="off"`。变量表会将时长和错峰间隔归零。单独编写的循环动画、滚动效果和脚本转场还要在组件中显式关闭。
 - **验证交互**时覆盖键盘、触屏、高对比和无动画路径。保存、关闭、卸载不应等待动画事件。在目标设备上检查帧耗与重绘。
-
-## 反馈与贡献
-
-欢迎在 [Issues](https://github.com/z2476720314-sys/css-motion-agent-kit/issues) 提交最小复现，请附浏览器版本、输入方式、动效偏好和预期结果。修改配方时，请说明触发条件、降级行为和实际验证范围，并同步受影响的审计条目。
