@@ -1,0 +1,115 @@
+/* ==========================================================================
+   2026 Unified Smooth Motion Design Tokens (v3.0.0 — 2026-Only, Zero Legacy Hacks)
+   Merged single source of truth combining 2026 native CSS primitives and
+   high-craft workbench interaction rhythms. Supports both system
+   prefers-reduced-motion and explicit user html[data-motion="off"] toggle.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- Global Duration Tiers (Unified Golden Rhythm) --- */
+  --dur-instant: 0ms;       /* >=100x/day actions, keyboard shortcuts & focus navigation */
+  --dur-press: 120ms;       /* Button / checkbox :active tactile feedback (100-140ms) */
+  --dur-fast: 150ms;        /* Hover, quick dropdown, icon swap, backdrop fast-fade, toast/popover exit */
+  --dur-base: 200ms;        /* Standard UI enter: popovers, switches, underlines, compact modals */
+  --dur-base-exit: 150ms;   /* Standard UI exit (25% faster than --dur-base) */
+  --dur-subpage: 220ms;     /* Nested sub-panel / workbench modal enter */
+  --dur-move: 260ms;        /* Shared sliders, radio spring, accordions, toast enter, drawer exit */
+  --dur-panel: 340ms;       /* Large modals, drawers, sheets, theme & card View Transitions */
+  --dur-panel-exit: 260ms;  /* Large surfaces exit (~24% faster than --dur-panel) */
+  --dur-page: 400ms;        /* Full SPA workbench page enter (keep-alive fade + 10px rise) */
+  --dur-shake: 320ms;       /* Validation failure damped horizontal shake */
+  --dur-sheen: 500ms;       /* One-shot CTA sheen sweep (fine-pointer hover only) */
+
+  /* --- Stagger Constants (Pair with Baseline 2026 sibling-index()) --- */
+  --stagger-step: 40ms;
+  --stagger-cap: 6;         /* Caps delay steps (item 1 = 0ms, item 7+ wait 240ms); does NOT limit total count */
+
+  /* --- Unified High-Punch Easing Curves (Zero Naming Collision) --- */
+  --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);        /* iOS/workbench fluid glide: pages, drawers, toasts */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);        /* MD3 standard response: forms, underlines, anchor tabs */
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);     /* Default snappy enter: popovers, modals, cards */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);       /* Ultra-snappy burst (alias: --ease-glide) */
+  --ease-glide: var(--ease-out-expo);
+  --ease-snap: cubic-bezier(0.4, 0, 0.2, 1);            /* Symmetric travel: progress bars, damped shake */
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);  /* Classic cubic ease-in-out for symmetric morphs */
+
+  /* --- Native CSS linear() Physics Springs (Replaces harsh single-peak bezier overshoot) --- */
+  /* Note: *-dur tokens document natural settle duration; use --dur-move (260ms) where micro-caps apply. */
+  /* Apple Critically Damped (zeta=1.0, response=0.35s, 0% overshoot, settle=515ms) */
+  --spring-crisp-dur: 515ms;
+  --spring-crisp: linear(
+    0, 0.0054 1.2%, 0.0201 2.3%, 0.0465 3.7%, 0.0803 5%, 0.1621 7.8%,
+    0.3641 13.8%, 0.4626 16.9%, 0.5568 20.2%, 0.6386 23.5%, 0.708 26.8%,
+    0.7659 30.1%, 0.8161 33.6%, 0.8603 37.5%, 0.899 41.9%, 0.9296 46.8%,
+    0.9534 52.2%, 0.9712 58.4%, 0.9831 65.2%, 0.9913 73.6%, 1
+  );
+
+  /* Default Spatial Spring (zeta=0.68, response=0.32s, 5.4% subtle overshoot, settle=528ms) */
+  --spring-tactile-dur: 528ms;
+  --spring-tactile: linear(
+    0, 0.0066 1.1%, 0.029 2.5%, 0.0642 3.8%, 0.1167 5.3%, 0.1706 6.6%,
+    0.2295 8%, 0.4912 13.4%, 0.6022 15.9%, 0.7095 18.6%, 0.8016 21.2%,
+    0.8725 23.7%, 0.9335 26.3%, 0.9796 29%, 1.0145 31.8%, 1.0332 34.1%,
+    1.0453 36.4%, 1.0522 38.8%, 1.0542 41.7%, 1.0476 46.8%,
+    1.0132 61.2%, 1.0021 69.1%, 0.9971 80.7%, 1
+  );
+
+  /* Material 3 Expressive Fast Spatial (zeta=0.6, k=800, 9.5% lively overshoot, settle=360ms) */
+  --spring-m3e-dur: 360ms;
+  --spring-m3e: linear(
+    0, 0.0061 1.1%, 0.0292 2.5%, 0.0665 3.9%, 0.1259 5.6%, 0.1847 6.9%,
+    0.2492 8.3%, 0.5274 13.9%, 0.6462 16.4%, 0.7535 18.9%, 0.8462 21.4%,
+    0.923 23.9%, 0.9839 26.4%, 1.0296 28.9%, 1.0645 31.7%, 1.0802 33.6%,
+    1.0898 35.6%, 1.0942 39.7%, 1.0805 44.7%, 1.0191 58.6%,
+    0.998 66.9%, 0.991 77.8%, 1
+  );
+}
+
+/* --- System Reduced Motion (Drop travel/overshoot, keep brief <=150ms fades) --- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-press: 0ms;
+    --dur-fast: 120ms;
+    --dur-base: 140ms;
+    --dur-base-exit: 110ms;
+    --dur-subpage: 140ms;
+    --dur-move: 140ms;
+    --dur-panel: 150ms;
+    --dur-panel-exit: 120ms;
+    --dur-page: 150ms;
+    --dur-shake: 0ms;
+    --dur-sheen: 0ms;
+    --stagger-step: 0ms;
+    --spring-crisp-dur: 140ms;
+    --spring-tactile-dur: 140ms;
+    --spring-m3e-dur: 140ms;
+    --spring-crisp: ease-out;
+    --spring-tactile: ease-out;
+    --spring-m3e: ease-out;
+  }
+}
+
+/* --- Explicit User Instant Mode Toggle ("极速无动画": html[data-motion="off"]) --- */
+/* Persisted user preference: zero motion while preserving keep-alive instant switching, scroll restore & stable layout. */
+:root[data-motion="off"] {
+  --dur-press: 0ms;
+  --dur-fast: 0ms;
+  --dur-base: 0ms;
+  --dur-base-exit: 0ms;
+  --dur-subpage: 0ms;
+  --dur-move: 0ms;
+  --dur-panel: 0ms;
+  --dur-panel-exit: 0ms;
+  --dur-page: 0ms;
+  --dur-shake: 0ms;
+  --dur-sheen: 0ms;
+  --stagger-step: 0ms;
+  --spring-crisp-dur: 0ms;
+  --spring-tactile-dur: 0ms;
+  --spring-m3e-dur: 0ms;
+  --spring-crisp: linear;
+  --spring-tactile: linear;
+  --spring-m3e: linear;
+}
