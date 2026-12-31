@@ -1,14 +1,22 @@
 ---
 name: css-motion-design
-description: Design and implement accessible CSS motion for controls, overlays, navigation, scrolling, and data-heavy interfaces. Use for new interactions or refinements to existing motion.
+description: Design and implement accessible UI motion and data visualizations. Use for CSS interactions, charts, sparklines, dashboard behavior, rendering choices, and motion preferences.
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   baseline: "2026-12"
 ---
 
-# CSS motion design and workbench interactions · v3.0.0
+# CSS motion, charts, and workbench interactions · v3.1.0
 
 Use native CSS for styling, interpolation, and fallbacks. Connect application state and same-document view transitions through the host application. Existing projects may reuse the Web Animations API or an installed animation library for complex sequences. For a review, follow the [audit guide](../css-motion-audit/SKILL.md).
+
+## Chart tasks only
+
+For charts and linked metrics, open [chart design](references/chart-patterns.md) or [中文图表规范](references/chart-patterns.zh-CN.md). Resolve the metric, unit, time window, missing data, and legend semantics before choosing a renderer. Apply C1–C6 to the affected views. For other UI tasks, skip these resources.
+
+- Keep an existing suitable chart engine. It owns drawing, interpolation, hit testing, and pan or zoom. The CSS rules below apply to surrounding UI. Do not layer a second animator over the same marks.
+- Use [chart tokens](assets/chart-tokens.css) for the chart scope and [integration examples](references/chart-recipes.md) for Canvas colors, timing, data tables, and lifecycle. Apply reduced motion and instant mode to the engine and independent timers, including changes while mounted.
+- Keep data, focus, and accessible values current without waiting for animation. Preserve raw data for totals and exact readings. Verify the plot after resizing, filtering, and restoring hidden workbench pages.
 
 ## Failure Mode Priority (Avoid in Order)
 1. **Worst failure — Over-animating high-frequency or keyboard actions**: Animating keyboard shortcuts, command palettes, arrow-key/focus navigation, or live search table refreshes. State and focus indicators update instantly (`0ms`); pointer motion activates only on fine-pointer input.
@@ -34,7 +42,7 @@ Every animation must serve a concrete purpose: tactile feedback, spatial continu
   - **Compact workbench dialogs**: Dialog may enter crisply at `--dur-subpage` (`220ms`) with a matching or slightly faster `--dur-fast` (`150ms`) backdrop fade.
 
 ### Step 3: Unified Curve Selection (Zero Variable Conflicts — No Raw `cubic-bezier()`)
-Use [motion-tokens.css](assets/motion-tokens.css) to select the timing and easing for each interaction.
+Use [motion-tokens.css](assets/motion-tokens.css) for UI timing and easing. For chart geometry use a bounded engine curve such as `cubicOut` with the shared millisecond values. Reserve overshooting springs for non-data elements such as navigation indicators.
 - **Never use `ease-in`** on interactive UI triggers.
 - **Fluid large travel (pages, drawers, toasts, sheets)**: `var(--ease-smooth)` (`cubic-bezier(0.32, 0.72, 0, 1)`).
 - **Standard response (forms, underlines, anchor tabs)**: `var(--ease-emphasized)` (`cubic-bezier(0.2, 0, 0, 1)`).
@@ -58,6 +66,8 @@ Use [motion-tokens.css](assets/motion-tokens.css) to select the timing and easin
 | Full SPA keep-alive page enter | `--dur-page` (`400ms`) | `hidden + inert` keep-alive; `10px` rise + `scale(0.995)` |
 | Validation shake / one-shot hover sheen | `--dur-shake` (`320ms`) / `--dur-sheen` (`500ms`) | Damped shake on `:user-invalid`; sheen on fine-pointer hover only |
 | Stagger (`sibling-index()`) | `--stagger-step` (`40ms`) capped at `--stagger-cap` (`6`) | Caps wait at `240ms`; high-freq lists may use first `6` items at `10ms` step |
+
+For chart marks, C5 governs timing. Allow 400ms on first visible draw with at most 72ms of stagger, 260ms for a comparable update, and up to 150ms for an incompatible-view fade. Use 0ms for keyboard, cursor tracking, live data, and calibration. The UI frequency gate takes precedence.
 
 ## 2026 Compositor, Workbench & Engineering Guardrails
 - **2026-only primitives**: Prefer `:user-invalid`, `:has()`, `field-sizing: content` (with `min/max` bounds and no height transition), `sibling-index()` / `sibling-count()`, `linear()`, `@starting-style` + `allow-discrete`, Anchor Positioning (`anchor-scope`, `position-try-fallbacks`), `scroll()`/`view()`, `light-dark()` + `color-mix()`, typed View Transitions (`:active-view-transition-type()`, `view-transition-class`, `match-element`), `overflow: clip`, plus progressive 2026 features (`appearance: base-select`, `interpolate-size`, `@container scroll-state()`, `::scroll-button()`/`::scroll-marker`, `corner-shape`).
@@ -83,7 +93,7 @@ Use [motion-tokens.css](assets/motion-tokens.css) to select the timing and easin
 - [Compatibility matrix](references/compat-2026.md) records sub-feature support, fallbacks, and remaining verification boundaries.
 
 ## Capability Boundary
-Do **not** force pure CSS when an interaction requires:
+Choose an appropriate native API or chart renderer for data marks. Additional gesture handling is justified for these interactions.
 - 1:1 finger-tracked dragging with release-velocity momentum projection or rubber-banding;
 - High-frequency mid-flight velocity-preserving gesture interruption (CSS `linear()` is time-based).
 Use native Pointer Events with the Web Animations API or a lightweight spring solver where needed. Prefer a suitable library already present in the host project.

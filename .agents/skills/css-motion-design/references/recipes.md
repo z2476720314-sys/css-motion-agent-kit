@@ -1,10 +1,12 @@
-# CSS motion recipes · 24 patterns · v3.0.0
+# CSS motion recipes · 24 patterns · v3.1.0
 
 Use the [motion tokens](../assets/motion-tokens.css) with the relevant examples below. Check the [compatibility matrix](compat-2026.md) against the target browsers. For text input, task updates, persistent pages, and the global motion toggle, see [workbench patterns](workbench-patterns.md).
 
 Adapt the examples to the host application. Check keyboard and pointer input, reduced motion, high contrast, forced colors, and immediate state changes. Explicitly gate loops, scroll effects, fixed delays, and scripted transitions that do not use the duration tokens.
 
 ---
+
+For charts, reuse these control and overlay patterns around the plot. Use the [chart rules](chart-patterns.md) and [chart integration examples](chart-recipes.md) for the data marks, reading values, and rendering pipeline.
 
 ## Part 1: Controls, Forms & Micro-Interactions (1–9)
 

@@ -1,0 +1,75 @@
+/* CSS Motion Agent Kit v3.1.0
+   Optional chart tokens. Import after motion-tokens.css on chart pages only.
+   Set data-cmk-chart on a wrapper. Keep the chart engine's mount node inside it. */
+:where([data-cmk-chart]) {
+  --cm-chart-surface: light-dark(#ffffff, #191b20);
+  --cm-chart-text: light-dark(#181b21, #f5f5f6);
+  --cm-chart-label: light-dark(#535d6b, #b9c2d0);
+  --cm-chart-grid: light-dark(#e1e5eb, #363c47);
+  --cm-chart-cursor: light-dark(#687386, #a5b1c5);
+
+  /* Bind the series key to a slot once, independent of display order. */
+  --cm-chart-1: light-dark(oklch(56% .161 42), oklch(78% .15 53));
+  --cm-chart-2: light-dark(oklch(49% .093 181), oklch(79% .125 176));
+  --cm-chart-3: light-dark(oklch(49% .154 263), oklch(78% .11 260));
+  --cm-chart-4: light-dark(oklch(50% .144 324), oklch(79% .115 332));
+  --cm-chart-line: 2.5px;
+  --cm-chart-grid-width: 1px;
+  --cm-chart-radius: 4px;
+  --cm-chart-fill: .16;
+  --cm-chart-height: clamp(240px, 34vw, 360px);
+
+  --cm-chart-enter: var(--dur-page, 400ms);
+  --cm-chart-update: var(--dur-move, 260ms);
+  --cm-chart-fade: var(--dur-fast, 150ms);
+  --cm-chart-step: 12ms;
+  --cm-chart-ease: var(--ease-smooth, ease-out);
+}
+
+/* A bare attribute inherits the host color scheme. These are local overrides. */
+:where([data-cmk-chart="light"]) { color-scheme: light; }
+:where([data-cmk-chart="dark"]) { color-scheme: dark; }
+
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :where([data-cmk-chart]) {
+    --cm-chart-fill: 0;
+    --cm-chart-label: var(--cm-chart-text);
+    --cm-chart-line: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  :where([data-cmk-chart]) {
+    --cm-chart-surface: Canvas;
+    --cm-chart-text: CanvasText;
+    --cm-chart-label: CanvasText;
+    --cm-chart-grid: GrayText;
+    --cm-chart-cursor: CanvasText;
+    --cm-chart-1: CanvasText;
+    --cm-chart-2: LinkText;
+    --cm-chart-3: CanvasText;
+    --cm-chart-4: LinkText;
+    --cm-chart-line: 3px;
+    --cm-chart-fill: 0;
+  }
+}
+
+/* Motion overrides outrank ordinary wrapper defaults. Keep the final state visible. */
+@media (prefers-reduced-motion: reduce) {
+  [data-cmk-chart] {
+    --cm-chart-enter: 0ms;
+    --cm-chart-update: 0ms;
+    --cm-chart-step: 0ms;
+    --cm-chart-fade: 120ms;
+    --cm-chart-ease: ease-out;
+  }
+}
+
+:root[data-motion="off"] [data-cmk-chart],
+:root[data-motion="off"][data-cmk-chart],
+[data-cmk-chart][data-cmk-instant] {
+  --cm-chart-enter: 0ms;
+  --cm-chart-update: 0ms;
+  --cm-chart-step: 0ms;
+  --cm-chart-fade: 0ms;
+}

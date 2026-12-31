@@ -1,4 +1,4 @@
-# CSS motion compatibility matrix · 2026-12 · v3.0.0
+# CSS motion compatibility matrix · 2026-12 · v3.1.0
 
 2026-only reference. Compatibility records are anchored to [MDN Browser Compat Data v8.1.14](https://github.com/mdn/browser-compat-data/tree/v8.1.14) (data date `2026-12-17`), [web-features 3.51.0](https://www.npmjs.com/package/web-features/v/3.51.0), and direct spec definitions. Recorded versions guide engineering decisions and do not replace testing on target devices.
 
@@ -36,6 +36,10 @@
 | Scoped View Transitions (`element.startViewTransition()`) | 147+ Stable | In progress | In progress | Feature-detect; fall back to `document.startViewTransition()` (or instant update if full-page snapshot is unacceptable). [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/startViewTransition) |
 | `<input type="checkbox" switch>` | Limited | 17.4+ | Limited | Use `<input type="checkbox" role="switch">` + `appearance: none` for consistent cross-engine styling. |
 | `@media (prefers-reduced-transparency: reduce)` | 118+ | Lagging | Flag / in progress | Safe to pair with `(prefers-contrast: more)`; unsupported engines ignore cleanly. |
+
+## Chart rendering
+
+This table describes browser primitives. It does not guarantee a library version, rendering speed, or GPU availability. See [chart rules C1 and C6](chart-patterns.md) for engine selection, actual workload tests, and fallbacks. [Chart tokens](../assets/chart-tokens.css) use `light-dark()` and OKLCH. For Canvas, resolve them to actual colors whenever the effective scheme changes. See [the integration example](chart-recipes.md).
 
 ## 3. Unresolved Verification Boundaries
 - `clip-path` compositor offloading varies across engines and devices; measure paint cost in DevTools before enabling theme circular reveals on low-end mobile GPUs.

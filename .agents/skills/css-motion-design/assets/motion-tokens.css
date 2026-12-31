@@ -1,8 +1,8 @@
 /* ==========================================================================
-   2026 Unified Smooth Motion Design Tokens (v3.0.0 — 2026-Only, Zero Legacy Hacks)
-   Merged single source of truth combining 2026 native CSS primitives and
-   high-craft workbench interaction rhythms. Supports both system
-   prefers-reduced-motion and explicit user html[data-motion="off"] toggle.
+   2026 Unified Smooth Motion Design Tokens (v3.1.0 — 2026-Only, Zero Legacy Hacks)
+   Shared timing for controls and workbench interactions. The optional
+   chart-tokens.css file reuses these durations for data visualizations.
+   Supports prefers-reduced-motion and the html[data-motion="off"] toggle.
    ========================================================================== */
 
 :root {

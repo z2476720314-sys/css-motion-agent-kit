@@ -1,4 +1,4 @@
-# Workbench & High-Density App Smooth Motion Patterns (v3.0.0)
+# Workbench & High-Density App Smooth Motion Patterns (v3.1.0)
 
 Use these patterns for data-heavy applications, desktop interfaces, and task-oriented dashboards. They complement the [component recipes](recipes.md) and share the same [motion tokens](../assets/motion-tokens.css).
 
@@ -27,6 +27,8 @@ Provide a persistent, immediately effective user preference switching between **
 ```
 
 ---
+
+For embedded charts, notify the drawing engine when the preference changes. A CSS duration override alone does not stop Canvas or scripted animation. See [chart integration](chart-recipes.md).
 
 ## 2. Fluid text caret for native inputs
 
@@ -68,6 +70,7 @@ For streaming AI progress, multi-step jobs, and background batch operations:
 For heavy multi-tab consoles (data grids, forms, media studios) where remounting destroys latency and scroll context:
 
 - **Heavy-page keep-alive**:
+  - For [charts](chart-patterns.md), suspend work while hidden. Keep the latest snapshot and track whether the chart needs a redraw. On return, remeasure and draw pending data even at the same size. Retain valid zoom, selection and pinned keys. Clear subscriptions and dispose the instance on unmount.
   - Mount heavy views lazily on first visit, then keep instances alive while inactive using `hidden` + `inert` (never keep background keyboard shortcuts or popovers active while sleeping; isolate updates via component memoization).
   - Hide outgoing page immediately; enter incoming page from `opacity: 0; transform: translateY(10px) scale(0.995)` to resting state over `var(--dur-page) var(--ease-smooth)` (`400ms`; nested sub-panels `var(--dur-subpage)` `220ms`). Never trigger full-page synchronous reflow (`offsetWidth`) to replay transitions.
 - **Shared navigation glider (sidebar / platform switcher / stepper)**:
